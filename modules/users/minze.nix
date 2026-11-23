@@ -30,6 +30,7 @@ in {
         "castlabs-electron" # for tidal-hifi
       ])
       den.aspects.apps.core.gui
+      den.aspects.apps.telegram
     ];
 
     homeManager = {pkgs, ...}: let
@@ -46,7 +47,6 @@ in {
       home.packages = with pkgs; [
         tidal-hifi
         proton-pass
-        telegram-desktop
         libreoffice
         foliate
         inputs.codex-cli-nix.packages.${pkgs.stdenv.hostPlatform.system}.default
