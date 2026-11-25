@@ -7,10 +7,6 @@
     nixpkgs-lib.follows = "nixpkgs";
     import-tree.url = "github:denful/import-tree";
     den.url = "github:denful/den";
-    codex-cli-nix = {
-      url = "github:sadjow/codex-cli-nix";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
-    };
     claude-code-nix = {
       url = "github:sadjow/claude-code-nix";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
