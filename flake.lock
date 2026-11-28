@@ -313,6 +313,26 @@
         "type": "github"
       }
     },
+    "helium": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs-unstable"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795716490,
+        "narHash": "sha256-1t9mbb3lMkGY/NDqRvlHsiybCpK2TKoWRNhRYbfF9io=",
+        "owner": "oxcl",
+        "repo": "nix-flake-helium-browser",
+        "rev": "e78a6de9e4c918b1b6d1bf0692f49f19e2729b1b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "oxcl",
+        "repo": "nix-flake-helium-browser",
+        "type": "github"
+      }
+    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -600,6 +620,7 @@
         "flake-parts": "flake-parts",
         "griasdi-nix": "griasdi-nix",
         "gsr-ui-nix": "gsr-ui-nix",
+        "helium": "helium",
         "home-manager": "home-manager",
         "import-tree": "import-tree",
         "jetls-nix": "jetls-nix",

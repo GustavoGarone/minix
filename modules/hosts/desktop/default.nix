@@ -30,6 +30,7 @@
       shells.fish
 
       apps.browsers.zen-browser
+      apps.browsers.helium
       apps.discord
       apps.obsidian
       apps.fastfetch
