@@ -18,6 +18,19 @@
       };
       boot.kernel.sysctl."vm.swappiness" = 100;
 
+      services.earlyoom = {
+        enable = true;
+        enableNotifications = true;
+        extraArgs = [
+          # Steam client, its helpers, Proton/Wine games (comm is truncated to 15 chars)
+          "--prefer"
+          "^(steam.*|reaper|pressure-vessel.*|proton.*|wine.*|gamescope.*|.*\\.exe)$"
+          # Never kill the compositor (and its Xwayland) or core session daemons
+          "--avoid"
+          "^(niri|xwayland-satell|Xwayland|systemd|dbus-.*|pipewire.*|wireplumber)$"
+        ];
+      };
+
       services.fstrim = {
         enable = true;
         interval = "weekly";
