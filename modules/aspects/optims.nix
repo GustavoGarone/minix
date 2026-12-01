@@ -21,6 +21,8 @@
       services.earlyoom = {
         enable = true;
         enableNotifications = true;
+        freeMemThreshold = 5; # % available RAM (default 10)
+        freeSwapThreshold = 5; # % free swap (default 10)
         extraArgs = [
           # Steam client, its helpers, Proton/Wine games (comm is truncated to 15 chars)
           "--prefer"
