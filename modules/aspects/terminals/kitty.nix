@@ -1,7 +1,7 @@
 {lib, ...}: {
   den.aspects.terminals.kitty = {host}: {
     homeManager = {pkgs, ...}: {
-      # ctrl+shift+m: renderiza as fórmulas LaTeX visíveis num painel flutuante.
+      # ctrl+shift+i: renderiza as fórmulas LaTeX visíveis numa janela flutuante.
       # O latex é chamado pelo caminho no store; nada entra no PATH.
       xdg.configFile."kitty/latex_view.py".source = pkgs.replaceVars ./kitty-latex.py {
         texbin = "${pkgs.texliveSmall.withPackages (ps: [ps.dvipng])}/bin";
@@ -9,7 +9,7 @@
 
       programs.kitty = {
         enable = true;
-        keybindings."kitty_mod+m" = "kitten latex_view.py";
+        keybindings."kitty_mod+i" = "kitten latex_view.py";
         settings = {
           enable_audio_bell = false;
           cursor_shape = "block";

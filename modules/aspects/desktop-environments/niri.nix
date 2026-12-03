@@ -121,6 +121,11 @@
               ];
               block-out-from = "screencast";
             }
+            {
+              # visualizador de LaTeX do kitty (ctrl+shift+i, ver kitty-latex.py)
+              matches = [{app-id = "^kitty-latex$";}];
+              open-floating = true;
+            }
           ];
 
           outputs = lib.mapAttrs (_: monitor:
