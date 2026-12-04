@@ -15,10 +15,6 @@
       url = "github:poeck/claude-desktop-nix-flake";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
-    claude-science-nix = {
-      url = "github:GustavoGarone/claude-science-nix";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
-    };
     griasdi-nix = {
       url = "github:GustavoGarone/griasdi-nix";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
