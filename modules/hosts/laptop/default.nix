@@ -48,6 +48,7 @@
       apps.griasdi
 
       services.auto-cpufreq
+      services.pipewire
       services.syncthing
     ];
 

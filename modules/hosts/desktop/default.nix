@@ -46,6 +46,7 @@
       apps.claude-desktop
       apps.griasdi
 
+      services.pipewire
       services.syncthing
       services.sunshine
       services.zerotier
