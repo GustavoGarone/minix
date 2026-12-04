@@ -1,4 +1,7 @@
 {den, ...}: {
+  # https://github.com/denful/den/issues/694
+  den.schema.host.includes = [den.batteries.user-aspects];
+
   den.default = {
     includes = [
       # including the `host-aspects` batteries will

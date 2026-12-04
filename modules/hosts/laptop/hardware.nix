@@ -15,7 +15,6 @@
         vpl-gpu-rt
       ];
     };
-    boot.kernelParams = ["i915.force_probe=46b3"];
     environment.sessionVariables = {
       LIBVA_DRIVER_NAME = "iHD";
     };

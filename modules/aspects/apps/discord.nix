@@ -12,7 +12,11 @@
       programs.nixcord = {
         enable = true;
         discord.enable = false;
-        vesktop.enable = true;
+        vesktop = {
+          enable = true;
+          # Keeps vesktop identical to nixpkgs' (cached) instead of rebuilding it
+          useSystemVencord = false;
+        };
 
         config = {
           plugins = {
