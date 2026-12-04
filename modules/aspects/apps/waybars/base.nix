@@ -25,24 +25,11 @@
 
             modules-left = [
               "custom/os"
-              "hyprland/workspaces"
               "niri/workspaces"
             ];
             modules-center = ["clock"];
 
             tray.spacing = 10;
-
-            "hyprland/language" = {
-              format-pt = "br";
-              format-en = "en";
-            };
-            "hyprland/workspaces" = {
-              format = "{icon}";
-              format-icons = {
-                active = "■";
-                default = "□";
-              };
-            };
 
             "niri/workspaces" = {
               format = "{icon}";
