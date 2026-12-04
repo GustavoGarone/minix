@@ -6,17 +6,28 @@
         dates = "weekly";
         options = "--delete-older-than 15d";
       };
-      settings.auto-optimise-store = true;
     };
   in {
     nixos = {
-      inherit nix;
+      nix =
+        nix
+        // {
+          optimise.automatic = true;
+        };
+
+      boot.loader.grub.configurationLimit = 10;
+      boot.loader.systemd-boot.configurationLimit = 10;
+
       zramSwap = {
         enable = true;
         priority = 100;
         memoryPercent = 50;
       };
-      boot.kernel.sysctl."vm.swappiness" = 100;
+      boot.kernel.sysctl = {
+        # Recommended for zram
+        "vm.swappiness" = 180;
+        "vm.page-cluster" = 0;
+      };
 
       services.earlyoom = {
         enable = true;
