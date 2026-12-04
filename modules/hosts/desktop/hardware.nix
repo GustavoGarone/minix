@@ -27,6 +27,7 @@
       package = config.boot.kernelPackages.nvidiaPackages.legacy_580;
       powerManagement.enable = true;
     };
+    # Needs "Legacy USB Support" disabled in BIOS, else boot hangs in quirk_usb_early_handoff
     boot.loader = {
       grub.enable = true;
       grub.device = "/dev/sda";
