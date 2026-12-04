@@ -28,7 +28,7 @@ in {
 
     homeManager = {pkgs, ...}: {
       home.packages = with pkgs; [
-        high-tide
+        tonearm
         proton-pass
         libreoffice
         foliate
