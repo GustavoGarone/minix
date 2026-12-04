@@ -40,7 +40,6 @@
       apps.yazi
       apps.proton-vpn
       apps.gsr
-      apps.polyphone
       apps.pianoteq
       apps.prismlauncher
       apps.claude-code
