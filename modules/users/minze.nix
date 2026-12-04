@@ -1,8 +1,4 @@
-{
-  inputs,
-  den,
-  ...
-}: let
+{den, ...}: let
   user = "minze";
   cfg = {
     classes = [
@@ -26,32 +22,18 @@ in {
     includes = [
       den.batteries.primary-user
       (den.batteries.user-shell "fish")
-      (den.batteries.unfree [
-        "castlabs-electron" # for tidal-hifi
-      ])
       den.aspects.apps.core.gui
       den.aspects.apps.telegram
     ];
 
-    homeManager = {pkgs, ...}: let
-      unstable = import inputs.nixpkgs-unstable {
-        system = pkgs.stdenv.hostPlatform.system;
-        config = {
-          allowUnfree = true;
-          permittedInsecurePackages = [
-            "electron-38.8.4"
-          ];
-        };
-      };
-    in {
+    homeManager = {pkgs, ...}: {
       home.packages = with pkgs; [
-        tidal-hifi
+        high-tide
         proton-pass
         libreoffice
         foliate
         qbittorrent
         poppler-utils
-        unstable.stoat-desktop
       ];
       home.sessionVariables = {
         EDITOR = "hx";
