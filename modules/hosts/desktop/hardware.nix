@@ -53,7 +53,14 @@
       fsType = "ext4";
     };
 
-    swapDevices = [];
+    # Disk backstop behind zram (prio 100): only used once zram is full
+    swapDevices = [
+      {
+        device = "/var/lib/swapfile";
+        size = 16 * 1024; # MiB
+        priority = 10;
+      }
+    ];
 
     nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
     hardware.cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
