@@ -109,24 +109,24 @@
         "type": "github"
       }
     },
-    "claude-desktop-nix-flake": {
+    "claude-desktop-nix": {
       "inputs": {
         "nixpkgs": [
-          "nixpkgs-unstable"
+          "nixpkgs"
         ]
       },
       "locked": {
-        "lastModified": 1790632875,
-        "narHash": "sha256-ovY0ssXI4mfcLMa/bS5azndpke3qa0QOOxJgmj7sAXw=",
-        "owner": "poeck",
-        "repo": "claude-desktop-nix-flake",
-        "rev": "55ba585546fe222bf18f391a98c1ee60f79684d2",
-        "type": "github"
+        "lastModified": 1796439762,
+        "narHash": "sha256-a0m+8L3n9m+whj7FFld/pdSA5OHnZ6AyFOp/vU0Ybmg=",
+        "ref": "refs/heads/main",
+        "rev": "bc90d3dffc57d43b49486b47a7221fa8467511e4",
+        "revCount": 1,
+        "type": "git",
+        "url": "ssh://git@github.com/GustavoGarone/claude-desktop-nix"
       },
       "original": {
-        "owner": "poeck",
-        "repo": "claude-desktop-nix-flake",
-        "type": "github"
+        "type": "git",
+        "url": "ssh://git@github.com/GustavoGarone/claude-desktop-nix"
       }
     },
     "den": {
@@ -557,7 +557,7 @@
       "inputs": {
         "auto-cpufreq": "auto-cpufreq",
         "claude-code-nix": "claude-code-nix",
-        "claude-desktop-nix-flake": "claude-desktop-nix-flake",
+        "claude-desktop-nix": "claude-desktop-nix",
         "den": "den",
         "flake-parts": "flake-parts",
         "griasdi-nix": "griasdi-nix",

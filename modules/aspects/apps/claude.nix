@@ -75,11 +75,10 @@
     '';
   };
 
-  den.aspects.apps.claude-desktop.nixos = {pkgs, ...}: {
-    imports = [inputs.claude-desktop-nix-flake.nixosModules.default];
-    programs.claude-desktop = {
-      enable = true;
-      package = inputs.claude-desktop-nix-flake.packages.${pkgs.stdenv.hostPlatform.system}.default;
-    };
+  # Own flake (GustavoGarone/claude-desktop-nix, private), auto-bumped by CI.
+  # The module builds the package from the system's nixpkgs.
+  den.aspects.apps.claude-desktop.nixos = {
+    imports = [inputs.claude-desktop-nix.nixosModules.default];
+    programs.claude-desktop.enable = true;
   };
 }
