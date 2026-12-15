@@ -15,6 +15,10 @@
           ExtensionInstallForcelist = [
             "fcoeoabgfenejglbffodgkkbkcdhcgfn" # Claude
           ];
+
+          # DoH via Cloudflare
+          DnsOverHttpsMode = "automatic";
+          DnsOverHttpsTemplates = "https://cloudflare-dns.com/dns-query";
         };
       };
     };

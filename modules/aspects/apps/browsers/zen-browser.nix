@@ -56,6 +56,10 @@
             "zen.workspaces.separate-essentials" = false;
             "zen.tabs.vertical.right-side" = true;
             "zen.welcome-screen.seen" = true;
+
+            # DoH via Cloudflare
+            "network.trr.mode" = 2;
+            "network.trr.uri" = "https://cloudflare-dns.com/dns-query";
           };
 
           containersForce = true;
