@@ -96,11 +96,11 @@
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1797019289,
-        "narHash": "sha256-0mSgWK7rosatQQUz+OcnRHe6BK6+/gGQeSYIIYCSoXk=",
+        "lastModified": 1797465711,
+        "narHash": "sha256-Q1ATjvJN+pK5WSoK0m31IeozF1Bj72/CKhe/3Tksjs0=",
         "owner": "sadjow",
         "repo": "claude-code-nix",
-        "rev": "7039c3c613906767af5b0cefcb6509451ee4d3f4",
+        "rev": "85c53b09f4d05f34b94749c499f33a404c49dfbd",
         "type": "github"
       },
       "original": {
@@ -116,11 +116,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797268041,
-        "narHash": "sha256-EJg/P/6q4aQJE+TXrqOHIsxgreSAY3oNXSQ2Ii/KGpg=",
+        "lastModified": 1797410637,
+        "narHash": "sha256-liICxH4l0VZPuWxlNbXF5G8hiq7DcuNv5KygWLbCX2s=",
         "ref": "refs/heads/main",
-        "rev": "133aa10234f87aafaf8bd1a02eede0166698fca8",
-        "revCount": 5,
+        "rev": "7c277f4919bf879d42c9eee67cb9ee5ed78501ac",
+        "revCount": 7,
         "type": "git",
         "url": "ssh://git@github.com/GustavoGarone/claude-desktop-nix"
       },
@@ -243,11 +243,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797209452,
-        "narHash": "sha256-Zjd6Wm+BEDrmCt0e8Ov+FBlSSErZHkaVWIvZU+8LlnQ=",
+        "lastModified": 1797512176,
+        "narHash": "sha256-7RwZpNvdh4LgHhdWzXtG3s0UCD7sivFo8Ff+AOIkX4o=",
         "owner": "GustavoGarone",
         "repo": "griasdi-nix",
-        "rev": "33604045c843987f8c3661c1280bce94190c710b",
+        "rev": "cef3d9c3d79022b69e6dd5b9a1ff6a4927d62a28",
         "type": "github"
       },
       "original": {
