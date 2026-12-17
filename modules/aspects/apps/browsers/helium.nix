@@ -16,8 +16,10 @@
             "fcoeoabgfenejglbffodgkkbkcdhcgfn" # Claude
           ];
 
-          # DoH via Cloudflare
-          DnsOverHttpsMode = "automatic";
+          # DoH via Cloudflare. "secure" rather than "automatic": automatic
+          # silently falls back to the system resolver when Chromium can't
+          # parse the host config (nsswitch has mymachines/myhostname here).
+          DnsOverHttpsMode = "secure";
           DnsOverHttpsTemplates = "https://cloudflare-dns.com/dns-query";
         };
       };
