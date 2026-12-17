@@ -24,6 +24,7 @@ in {
       (den.batteries.user-shell "fish")
       den.aspects.apps.core.gui
       den.aspects.apps.telegram
+      den.aspects.services.tailscale
     ];
 
     homeManager = {pkgs, ...}: {
