@@ -17,6 +17,7 @@
 
       environment.systemPackages = with pkgs; [
         xwayland-satellite
+        xauth # needed by ssh -X / -Y
       ];
 
       xdg.portal = {

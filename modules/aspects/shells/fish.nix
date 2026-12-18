@@ -38,6 +38,8 @@
 
           zj = "zellij";
           zja = "zellij attach";
+
+          yvital = "ssh vital-x";
         };
       };
     };
