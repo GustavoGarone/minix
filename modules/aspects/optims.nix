@@ -21,7 +21,7 @@
       zramSwap = {
         enable = true;
         priority = 100;
-        memoryPercent = 50;
+        memoryPercent = 100; # uncompressed cap, ~1/3 of that in real RAM
       };
       boot.kernel.sysctl = {
         # Recommended for zram

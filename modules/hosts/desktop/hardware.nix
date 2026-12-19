@@ -18,6 +18,9 @@
     environment.sessionVariables = {
       LIBVA_DRIVER_NAME = "nvidia";
       NVD_BACKEND = "direct";
+      # Bigger shader cache, never pruned
+      __GL_SHADER_DISK_CACHE_SIZE = "10737418240"; # 10 GiB
+      __GL_SHADER_DISK_CACHE_SKIP_CLEANUP = "1";
     };
     hardware.nvidia = {
       open = false;
