@@ -11,7 +11,7 @@
 
       programs.nixcord = {
         enable = true;
-        discord.enable = false;
+        # The official client (discord.electron.enable) is off by default
         vesktop = {
           enable = true;
           # Keeps vesktop identical to nixpkgs' (cached) instead of rebuilding it
