@@ -29,7 +29,7 @@ in {
 
     homeManager = {pkgs, ...}: {
       home.packages = with pkgs; [
-        tonearm
+        high-tide
         proton-pass
         libreoffice
         foliate
