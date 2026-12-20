@@ -25,7 +25,8 @@
       };
       boot.kernel.sysctl = {
         # Recommended for zram
-        "vm.swappiness" = 180;
+        "vm.swappiness" = 100; # 180 swapped out hot game memory
+        "vm.watermark_boost_factor" = 0;
         "vm.page-cluster" = 0;
       };
 

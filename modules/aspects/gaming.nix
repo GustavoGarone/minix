@@ -29,8 +29,23 @@
         ];
       };
 
-      programs.gamemode.enable = true;
+      programs.gamemode = {
+        enable = true;
+        settings.general.renice = 10; # game beats background apps for CPU
+      };
       programs.gamescope.enable = true;
+
+      # Latency-aware scheduler, favors game threads on a saturated CPU
+      services.scx-loader = {
+        enable = true;
+        config.default_sched = "scx_lavd";
+      };
+
+      # Proton uses ntsync automatically when /dev/ntsync exists
+      boot.kernelModules = ["ntsync"];
+      services.udev.extraRules = ''
+        KERNEL=="ntsync", TAG+="uaccess"
+      '';
     };
   };
 }
