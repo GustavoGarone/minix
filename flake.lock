@@ -116,11 +116,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797658159,
-        "narHash": "sha256-mgRObHzQZQ1FvidmWFfaW8Xq/VYZg+ZTe+lX5CdSjTs=",
+        "lastModified": 1797855471,
+        "narHash": "sha256-fcTfk6UIyP67yYEiLUExsb25ckHH1TpxZXTkrdHWgHM=",
         "ref": "refs/heads/main",
-        "rev": "1ca664bfdd6cf4b9d31be41f2501db9227929a85",
-        "revCount": 9,
+        "rev": "5fd4598c57b98c123a05fffbb10f59247200e292",
+        "revCount": 10,
         "type": "git",
         "url": "ssh://git@github.com/GustavoGarone/claude-desktop-nix"
       },
