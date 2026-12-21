@@ -74,11 +74,6 @@
               icon = "circle";
               id = 2;
             };
-            imejr = {
-              color = "toolbar";
-              icon = "circle";
-              id = 3;
-            };
           };
 
           spacesForce = true;
@@ -92,16 +87,6 @@
               position = 1001;
               icon = "📖";
               container = containers.usp.id;
-            };
-            Website = {
-              position = 1002;
-              icon = "⚖️";
-              container = containers.personal.id;
-            };
-            ImeJR = {
-              position = 1003;
-              icon = "🧊";
-              container = containers.imejr.id;
             };
             Drelling = {
               position = 1004;
@@ -155,29 +140,19 @@
               position = 205;
             };
             "Emailusp" = {
-              url = "https://mail.google.com/mail/";
+              url = "https://mail.google.com/mail/u/1/";
               workspace = profile.spaces.Estudo.id;
               position = 206;
+            };
+            "Email ESIB" = {
+              url = "https://mail.google.com/mail/u/4/";
+              workspace = profile.spaces.Estudo.id;
+              position = 207;
             };
             "E-Disciplinas" = {
               url = "https://edisciplinas.usp.br/";
               workspace = profile.spaces.Estudo.id;
-              position = 207;
-            };
-            "Alexandre Langaro" = {
-              url = "https://alexandrelangaro.com/";
-              workspace = profile.spaces.Website.id;
               position = 208;
-            };
-            "EmailJr" = {
-              url = "https://mail.google.com/mail/";
-              workspace = profile.spaces.ImeJR.id;
-              position = 209;
-            };
-            "imood" = {
-              url = "https://www.imood.com/dashboard";
-              workspace = profile.spaces.Drelling.id;
-              position = 210;
             };
           };
         };
