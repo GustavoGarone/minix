@@ -282,11 +282,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797776966,
-        "narHash": "sha256-x7d8aaQpdSWpw2chF+wHX7nc79GbCHSTOTXbOpCvpSg=",
+        "lastModified": 1797966957,
+        "narHash": "sha256-2fZs3PdPBYoRw36usD3i9qxCldkVsJueZtmlhiA/Spo=",
         "owner": "GustavoGarone",
         "repo": "griasdi-nix",
-        "rev": "241649dadbcccfa2265e027a92888d8f40618932",
+        "rev": "b149d7ec90fe303a06332bb7a0fd95b53a739ddf",
         "type": "github"
       },
       "original": {
