@@ -95,9 +95,6 @@
             };
           };
 
-          spawn-at-startup = [
-            {argv = ["awww-daemon"];}
-          ];
           prefer-no-csd = true;
 
           window-rules = [
