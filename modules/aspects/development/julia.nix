@@ -12,7 +12,7 @@
 in {
   den.aspects.development.julia = {
     includes = [
-      den.aspects.development.julia.jetls # comment out to disable JETLS
+      # den.aspects.development.julia.jetls
     ];
 
     nixos = {lib, ...}: {
