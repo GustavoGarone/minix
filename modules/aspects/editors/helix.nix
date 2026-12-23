@@ -1,24 +1,11 @@
-{inputs, ...}: let
-  # Public key of the jetls-nix Cachix cache. Set to null to stop using the
-  # cache (JETLS is then built locally).
-  jetlsCacheKey = "jetls-nix.cachix.org-1:NV1wdLix0eRK1BXK+kslibtvBJqKc4DQ7RBcMHByIgs=";
-in {
+{
   den.aspects.editors.helix = {
-    nixos = {
-      pkgs,
-      lib,
-      ...
-    }: {
+    nixos = {pkgs, ...}: {
       environment.systemPackages = with pkgs; [
         helix
         nil
         alejandra
       ];
-
-      nix.settings = lib.mkIf (jetlsCacheKey != null) {
-        substituters = ["https://jetls-nix.cachix.org"];
-        trusted-public-keys = [jetlsCacheKey];
-      };
     };
 
     homeManager = {
@@ -26,9 +13,6 @@ in {
       lib,
       ...
     }: let
-      # JETLS, jlfmt and Julia built from the nixpkgs pin matching this
-      # system's NixOS release, so they come from the cache.
-      julia = inputs.jetls-nix.lib.packagesFor pkgs;
       # R with the languageserver package in its library; Helix's built-in
       # `r` server runs `R -e "languageserver::run()"`.
       rLsp = pkgs.rWrapper.override {packages = [pkgs.rPackages.languageserver];};
@@ -96,14 +80,6 @@ in {
         };
 
         languages = {
-          language-server.jetls = {
-            command = lib.getExe julia.jetls;
-            args = ["serve"];
-            # Helix's default is 20s. JETLS loads the project's environment
-            # (e.g. Plots) during `initialize`, which took ~35s on a cold start;
-            # past the timeout Helix drops the server.
-            timeout = 120;
-          };
           language-server.r = {
             command = lib.getExe' rLsp "R";
             args = ["--no-echo" "-e" "languageserver::run()"];
@@ -132,13 +108,6 @@ in {
                 }
               ];
               auto-format = true;
-            }
-            {
-              # Replaces the built-in LanguageServer.jl entry, which hangs on Julia 1.12+.
-              name = "julia";
-              language-servers = ["jetls"];
-              auto-format = true;
-              formatter.command = lib.getExe julia.jlfmt;
             }
             {
               name = "nix";
