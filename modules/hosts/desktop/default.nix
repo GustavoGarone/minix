@@ -44,6 +44,8 @@
       apps.prismlauncher
       apps.claude-code
       apps.claude-desktop
+      apps.antigravity
+      apps.antigravity-cli
       apps.griasdi
 
       services.pipewire

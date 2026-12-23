@@ -45,6 +45,8 @@
       apps.yazi
       apps.claude-code
       apps.claude-desktop
+      apps.antigravity
+      apps.antigravity-cli
       apps.griasdi
 
       services.auto-cpufreq

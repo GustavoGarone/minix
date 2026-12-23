@@ -15,6 +15,10 @@
       url = "git+ssh://git@github.com/GustavoGarone/claude-desktop-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    antigravity-nix = {
+      url = "github:jacopone/antigravity-nix";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
     griasdi-nix = {
       url = "github:GustavoGarone/griasdi-nix";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
