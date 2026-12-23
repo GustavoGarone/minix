@@ -441,11 +441,11 @@
         "treefmt-nix": "treefmt-nix"
       },
       "locked": {
-        "lastModified": 1797768797,
-        "narHash": "sha256-mN+ohIgnsEM655Uo4afP/AskICpUpSTx05+k+i6hnxA=",
+        "lastModified": 1798036474,
+        "narHash": "sha256-k/Rdg0H90OAK9yWv6U31mX48dGZMM37TxtRG+fAWxdQ=",
         "owner": "FlameFlag",
         "repo": "nixcord",
-        "rev": "0f9955832533e93e2a883fa3154bfeb120ac5afd",
+        "rev": "f391a23d81aae78e15b92ed1cd917e04188259ff",
         "type": "github"
       },
       "original": {
