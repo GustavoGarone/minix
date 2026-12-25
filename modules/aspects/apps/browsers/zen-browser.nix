@@ -4,7 +4,11 @@
   ...
 }: {
   den.aspects.apps.browsers.zen-browser = {
-    homeManager = {config, ...}: let
+    homeManager = {
+      config,
+      lib,
+      ...
+    }: let
       zen-browser = inputs.zen-browser.packages.${system}.beta;
       profile = config.programs.zen-browser.profiles.minze;
       mkExtensionSettings = builtins.mapAttrs (_: pluginId: {
@@ -56,6 +60,8 @@
             "zen.workspaces.separate-essentials" = false;
             "zen.tabs.vertical.right-side" = true;
             "zen.welcome-screen.seen" = true;
+            # Follow the system theme; Stylix would pin it to one polarity.
+            "zen.view.window.scheme" = lib.mkForce 2;
 
             # DoH via Cloudflare
             "network.trr.mode" = 2;
