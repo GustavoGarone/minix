@@ -4,6 +4,17 @@
     classes = [
       "homeManager"
     ];
+  };
+in {
+  den.aspects.${user} = {
+    includes = [
+      den.batteries.primary-user
+      (den.batteries.user-shell "fish")
+      den.aspects.apps.core.gui
+      den.aspects.apps.telegram
+      den.aspects.services.tailscale
+    ];
+
     nixos = {
       users.users.${user} = {
         isNormalUser = true;
@@ -16,16 +27,6 @@
         ];
       };
     };
-  };
-in {
-  den.aspects.${user} = {
-    includes = [
-      den.batteries.primary-user
-      (den.batteries.user-shell "fish")
-      den.aspects.apps.core.gui
-      den.aspects.apps.telegram
-      den.aspects.services.tailscale
-    ];
 
     homeManager = {pkgs, ...}: {
       home.packages = with pkgs; [
