@@ -170,6 +170,13 @@
             padding: 0px 2px;
           }
 
+          /* Padding is clickable, and keeps the icon from being clipped. */
+          #custom-theme {
+            font-size: 13pt;
+            min-width: 18px;
+            padding: 0px 8px;
+          }
+
           #clock {
             font-weight: bold;
           }
