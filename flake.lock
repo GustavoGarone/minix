@@ -8,11 +8,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798009975,
-        "narHash": "sha256-VWyvYrLHfLVeAQBdyG1+2itXjUlH6u1fyY/gLJ68GRg=",
+        "lastModified": 1798096356,
+        "narHash": "sha256-Cs6LIcP+9TLC6nm02fWnl5eZ3v2Q61nMZBzRLLiJSq4=",
         "owner": "jacopone",
         "repo": "antigravity-nix",
-        "rev": "6341cd62793a9314f322b3ee15fdb7c7b75ed443",
+        "rev": "6f2bbc4c32a6c028866d4c4f334cbca7b1768337",
         "type": "github"
       },
       "original": {
@@ -117,11 +117,11 @@
         "systems": "systems_2"
       },
       "locked": {
-        "lastModified": 1797883274,
-        "narHash": "sha256-zyKVYlg3hJOzX5dzAQBgWzvKiNU0YKl1K+X7jyFxONQ=",
+        "lastModified": 1798084898,
+        "narHash": "sha256-Ztv4tcifZcam+a2qGNeJLWXaCfAYe+FKeMT93eXHAXs=",
         "owner": "sadjow",
         "repo": "claude-code-nix",
-        "rev": "1654b9fecfa837b7162cb2c0508f84a1e083d713",
+        "rev": "474379da59b9ff0a2cdeadc64eabdc738071cfd0",
         "type": "github"
       },
       "original": {
@@ -137,11 +137,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797855471,
-        "narHash": "sha256-fcTfk6UIyP67yYEiLUExsb25ckHH1TpxZXTkrdHWgHM=",
+        "lastModified": 1798006674,
+        "narHash": "sha256-nhJTPks3daAhURPbf+xb82SWWqF9GbxW172wPognxTc=",
         "ref": "refs/heads/main",
-        "rev": "5fd4598c57b98c123a05fffbb10f59247200e292",
-        "revCount": 10,
+        "rev": "a889e3cb6f53fb54c07a80d5587c8fad31ff4680",
+        "revCount": 12,
         "type": "git",
         "url": "ssh://git@github.com/GustavoGarone/claude-desktop-nix"
       },
