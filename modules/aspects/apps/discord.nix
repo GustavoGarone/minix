@@ -9,6 +9,10 @@
     homeManager = {
       imports = [inputs.nixcord.homeModules.nixcord];
 
+      # Stylix misses many of Discord's current colour variables. They keep the
+      # value of the mode Discord itself is in, e.g. white text on a light theme.
+      stylix.targets.nixcord.extraCss = builtins.readFile ./discord.css;
+
       programs.nixcord = {
         enable = true;
         # The official client (discord.electron.enable) is off by default
