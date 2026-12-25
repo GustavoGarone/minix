@@ -8,7 +8,13 @@
       )
     ];
 
-    homeManager = {pkgs, ...}: {
+    homeManager = {
+      config,
+      pkgs,
+      ...
+    }: let
+      colors = config.lib.stylix.colors.withHashtag;
+    in {
       home.packages = with pkgs; [
         pavucontrol
       ];
@@ -75,10 +81,10 @@
               calendar = {
                 mode-mon-col = 3;
                 format = {
-                  months = "<span color='#ffead3'><b>{}</b></span>";
-                  days = "<span color='#ecc6d9'><b>{}</b></span>";
-                  weekdays = "<span color='#ffcc66'><b>{}</b></span>";
-                  today = "<span color='#ff6699'><b><u>{}</u></b></span>";
+                  months = "<span color='${colors.base05}'><b>{}</b></span>";
+                  days = "<span color='${colors.base04}'><b>{}</b></span>";
+                  weekdays = "<span color='${colors.base0A}'><b>{}</b></span>";
+                  today = "<span color='${colors.base08}'><b><u>{}</u></b></span>";
                 };
               };
               actions = {
@@ -135,6 +141,17 @@
             font-family: Nunito, Symbols-Only;
           }
 
+          window#waybar,
+          tooltip {
+            background: @base00;
+            color: @base05;
+          }
+
+          tooltip label,
+          #workspaces button {
+            color: @base05;
+          }
+
           .modules-center {
             background-color: rgba(0,0,0,0);
           }
@@ -169,13 +186,13 @@
             min-height: 10px;
             min-width: 80px;
             border-radius: 5px;
-            background: black;
+            background: @base02;
           }
 
           #backlight-slider highlight {
             min-width: 10px;
             border-radius: 5px;
-            background: #f9ebd8;
+            background: @base05;
           }
 
         '';
