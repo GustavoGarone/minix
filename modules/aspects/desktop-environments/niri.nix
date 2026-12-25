@@ -108,7 +108,21 @@
                 top-right = radius;
               };
               clip-to-geometry = true;
+            }
+            {
+              # Only kitty has a transparent background (stylix terminal opacity 0.95)
+              matches = [{app-id = "^kitty$";}];
               background-effect.blur = true;
+            }
+            {
+              # Avoid clipping/rounding on games so Niri can use direct scanout
+              matches = [
+                {app-id = "^steam_app_";}
+                {app-id = "^gamescope$";}
+                {app-id = "\\.exe$";}
+              ];
+              geometry-corner-radius = 0.0;
+              clip-to-geometry = false;
             }
             {
               matches = [
