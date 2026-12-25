@@ -31,6 +31,7 @@
 
             modules-left = [
               "custom/os"
+              "custom/theme"
               "niri/workspaces"
             ];
             modules-center = ["clock"];
@@ -104,6 +105,15 @@
               format = "🍃";
               on-click = "waypaper";
               tooltip = false;
+            };
+            "custom/theme" = {
+              # Baked into each theme, so it is right as soon as Waybar reloads.
+              format =
+                if config.stylix.polarity == "light"
+                then "󰖙"
+                else "󰖔";
+              on-click = "theme-switch toggle";
+              tooltip-format = "Toggle light/dark theme";
             };
             "backlight/slider" = {
               min = 1;

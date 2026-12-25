@@ -14,6 +14,7 @@
   den.aspects.desktop = {
     includes = with den.aspects; [
       stylix
+      theme-switch
       optims
       utils
       xdg
