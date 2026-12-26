@@ -14,15 +14,11 @@
       theme-switch = pkgs.writeShellApplication {
         name = "theme-switch";
         runtimeInputs = [
-          config.nix.package
           config.systemd.package
           pkgs.awww
           pkgs.coreutils
           pkgs.jq
           pkgs.libnotify
-          pkgs.procps
-          pkgs.util-linux
-          pkgs.waypaper
         ];
         text = builtins.readFile ./theme-switch.sh;
       };

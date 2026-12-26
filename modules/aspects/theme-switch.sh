@@ -29,41 +29,37 @@ shown_wallpapers() {
 
 # Merge into the saved file, so unplugged outputs keep their wallpaper.
 save_wallpapers() {
-  local file=$state/wallpapers-$1.json shown old='{}'
+  local file=$state/wallpapers-$1.json shown
   shown=$(shown_wallpapers) || return 0
-  if [[ -s $file ]]; then old=$(cat "$file"); fi
-  jq -n --argjson old "$old" --argjson new "$shown" '$old + $new' >"$file.tmp"
-  mv "$file.tmp" "$file"
+  { cat "$file" 2>/dev/null || true; echo "$shown"; } | jq -s add >"$file.tmp" &&
+    mv "$file.tmp" "$file"
 }
 
+# Calls awww directly, as waypaper takes about half a second to start. The
+# transition matches waypaper's settings.
 restore_wallpapers() {
-  local file=$state/wallpapers-$1.json shown output image
-  local -A wanted=()
-  local -A distinct=()
+  local file=$state/wallpapers-$1.json shown output image pid status=0
+  local -a pids=()
   [[ -s $file ]] || return 0
   shown=$(shown_wallpapers) || return 0
 
   while IFS=$'\t' read -r output image; do
     [[ -f $image ]] || continue
-    wanted[$output]=$image
-    distinct[$image]=1
+    awww img --outputs "$output" --transition-type random --transition-step 200 \
+      --transition-duration 1 --transition-fps 60 "$image" &
+    pids+=($!)
   done < <(jq -r --argjson shown "$shown" \
     'to_entries[] | select($shown[.key]) | [.key, .value] | @tsv' "$file")
 
-  # One image everywhere: keep waypaper on its "All" monitors setting.
-  if ((${#distinct[@]} == 1 && ${#wanted[@]} == $(jq length <<<"$shown"))); then
-    waypaper --wallpaper "${!distinct[@]}"
-    return
-  fi
-  for output in "${!wanted[@]}"; do
-    waypaper --monitor "$output" --wallpaper "${wanted[$output]}"
+  for pid in "${pids[@]}"; do
+    wait "$pid" || status=1
   done
+  return "$status"
 }
 
+# Only one runs at a time: it is always started as theme-switch.service.
 switch_to() {
   local target=$1 from
-  exec 9>"$state/lock"
-  flock 9
   from=$(current)
   if [[ $target == toggle ]]; then
     if [[ $from == dark ]]; then target=light; else target=dark; fi
@@ -72,11 +68,10 @@ switch_to() {
 
   save_wallpapers "$from" || echo "could not save the $from wallpaper" >&2
   # Alongside the activation, which takes seconds the wallpaper need not wait for.
-  # 9>&-: programs started here must not inherit the lock.
-  restore_wallpapers "$target" 9>&- &
-  if ! activate "$target" 9>&-; then
+  restore_wallpapers "$target" &
+  if ! activate "$target"; then
     wait $! || true
-    restore_wallpapers "$from" 9>&- || true
+    restore_wallpapers "$from" || true
     notify-send -u critical "Theme switch failed" \
       "See: journalctl --user -u theme-switch" || true
     exit 1
