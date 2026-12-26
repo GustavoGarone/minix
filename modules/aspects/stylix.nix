@@ -1,8 +1,10 @@
-{inputs, ...}: {
+{inputs, ...}: let
+  # Stylix's own input: nixpkgs' base16-schemes predates the light Everforest
+  # variants.
+  scheme = name: "${inputs.stylix.inputs.tinted-schemes}/base16/${name}.yaml";
+in {
   den.aspects.stylix = {
-    nixos = {pkgs, ...}: let
-      scheme = name: "${pkgs.base16-schemes}/share/themes/${name}.yaml";
-    in {
+    nixos = {pkgs, ...}: {
       imports = [inputs.stylix.nixosModules.stylix];
 
       stylix = {
@@ -37,7 +39,7 @@
       };
     };
 
-    homeManager = {pkgs, ...}: {
+    homeManager = {lib, ...}: {
       stylix = {
         enable = true;
         fonts.sizes.desktop = 10;
@@ -53,6 +55,42 @@
           obsidian.fonts.override.sizes.applications = 14;
           helix.opacity.override.terminal = 0;
           gtk.extraCss = "*{border-radius:0px;}";
+        };
+      };
+
+      # Used by theme-switch.nix.
+      specialisation.light.configuration = {config, ...}: {
+        stylix = {
+          polarity = "light";
+          base16Scheme = scheme "everforest-light-soft";
+          # Same hues, with text and accents darkened to at least 4.5:1
+          # contrast; the scheme's own sit around 2.5:1.
+          override = {
+            base03 = "626e60";
+            base04 = "55636b";
+            base05 = "3a464c";
+            base06 = "2d353b";
+            base07 = "232a2e";
+            base08 = "b83a34";
+            base09 = "a44c0d";
+            base0A = "82600b";
+            base0B = "606c09";
+            base0C = "247255";
+            base0D = "2a6c90";
+            base0E = "9a4682";
+            base0F = "7a5c46";
+          };
+        };
+
+        programs.kitty = {
+          # Thicker glyphs: thin fonts look washed out dark-on-light.
+          settings.text_composition_strategy = "1.7 30";
+          # Stylix's bright black is almost the background colour, and its
+          # selection almost the text colour.
+          extraConfig = lib.mkAfter ''
+            color8 ${config.lib.stylix.colors.withHashtag.base03}
+            selection_background ${config.lib.stylix.colors.withHashtag.base02}
+          '';
         };
       };
     };
