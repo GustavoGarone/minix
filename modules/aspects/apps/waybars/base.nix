@@ -145,6 +145,10 @@
         };
 
         style = ''
+          /* GTK reads this only at startup. Importing it lets a reload also
+             recolour what GTK themes itself, like tray menus. */
+          @import url("${config.xdg.configHome}/gtk-3.0/gtk.css");
+
           * {
             border: none;
             border-radius: 0;
